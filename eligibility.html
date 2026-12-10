@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Result - SchemeSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Scheme<span>Sync</span></a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="product.html">Financial Products</a>
+                <a href="about.html">About Us</a>
+                <a href="login.html">Login</a>
+                <a href="login.html#register" class="btn btn-primary btn-small">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Your Eligibility Result</h1>
+            <p>We checked your profile against the three loan products.</p>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+
+            <!-- shown only if the page is opened without filling the profile -->
+            <div class="notice" id="no-data" style="display:none;">
+                <h3>No profile found</h3>
+                <p>Please fill in your profile first so we can check your eligibility.</p>
+                <p style="margin-top:12px;"><a href="profile.html" class="btn btn-primary btn-small">Fill My Profile</a></p>
+            </div>
+
+            <div id="results" style="display:none;">
+                <div class="info-box" id="summary"></div>
+
+                <div class="card-grid" id="cards"></div>
+
+                <div class="notice" id="cautions" style="margin-top:25px; display:none;">
+                    <h3>Things to check</h3>
+                    <ul id="caution-list"></ul>
+                </div>
+
+                <div class="result-actions">
+                    <a href="profile.html" class="btn btn-secondary">Edit My Details</a>
+                    <a href="guidance.html" class="btn btn-secondary" id="guidance-link" style="display:none;">View Application Guidance</a>
+                </div>
+
+                <div class="notice" style="margin-top:30px;">
+                    <h3>Please note</h3>
+                    <p>
+                        This result is only an indication based on the details you entered and the product limits
+                        shown on SchemeSync. It is not a loan approval. Only the bank or Channel Partner
+                        decides whether a loan is approved.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+
+        function text(key) { return (params.get(key) || "").trim(); }
+        function number(key) {
+            var v = parseFloat(text(key));
+            return isNaN(v) ? null : v;
+        }
+        function money(n) { return "\u20B9" + n.toLocaleString("en-IN"); }
+        function make(tag, className, content) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (content) el.textContent = content;
+            return el;
+        }
+
+        var category = text("category");
+        var income = number("income");
+        var loan = number("loan-amount");
+        var cost = number("project-cost");
+        var support = text("support-type");
+        var purpose = text("loan-purpose");
+        var existing = text("existing-loan");
+        var own = number("own-contribution");
+
+        // page opened without the profile details
+        if (!category || income === null || loan === null || cost === null) {
+            document.getElementById("no-data").style.display = "block";
+            return;
+        }
+
+        var LAKH = 100000;
+        var wantsEdu = support === "education" || purpose === "Higher education";
+        var wantsBiz = support === "business" && purpose !== "Higher education";
+        var isCovered = category !== "" && category !== "General / Unreserved (GEN / OC)";
+
+        // checks every product has in common
+        function commonChecks() {
+            return [
+                { ok: isCovered, text: "Belongs to an SC, ST, OBC or Minority category (you selected: " + category + ")" },
+                { ok: income <= 5 * LAKH, text: "Annual family income is not more than \u20B95.00 lakh (yours: " + money(income) + ")" }
+            ];
+        }
+
+        var products = [
+            {
+                name: "Micro Finance",
+                desc: "Small loans to start or run a small business.",
+                guidance: "guidance.html",
+                checks: commonChecks().concat([
+                    { ok: wantsBiz, text: "You are looking for business assistance" },
+                    { ok: cost <= 1.40 * LAKH, text: "Project cost is up to \u20B91.40 lakh (yours: " + money(cost) + ")" },
+                    { ok: loan <= 1.25 * LAKH, text: "Loan amount is up to \u20B91.25 lakh (yours: " + money(loan) + ")" }
+                ])
+            },
+            {
+                name: "Term Loan",
+                desc: "Loans for larger income-generating projects.",
+                guidance: "guidance.html#g-term",
+                checks: commonChecks().concat([
+                    { ok: wantsBiz, text: "You are looking for business assistance" },
+                    { ok: cost >= 1.40 * LAKH && cost <= 50 * LAKH, text: "Project cost is between \u20B91.40 lakh and \u20B950 lakh (yours: " + money(cost) + ")" },
+                    { ok: loan <= 45 * LAKH, text: "Loan amount is up to \u20B945 lakh (yours: " + money(loan) + ")" }
+                ])
+            },
+            {
+                name: "Educational Loan",
+                desc: "Loans for full-time professional or technical courses.",
+                guidance: "guidance.html#g-edu",
+                checks: commonChecks().concat([
+                    { ok: wantsEdu, text: "You are looking for an education loan" },
+                    { ok: loan <= 40 * LAKH, text: "Loan amount is up to \u20B940 lakh (yours: " + money(loan) + ")" }
+                ])
+            }
+        ];
+
+        // short summary of what the person entered
+        var name = text("fullname");
+        var summary = document.getElementById("summary");
+        summary.appendChild(make("strong", "", (name ? name + ", " : "") + "here is how your profile matches. "));
+        summary.appendChild(document.createTextNode(
+            "Loan needed: " + money(loan) + " | Project cost: " + money(cost) +
+            " | Annual family income: " + money(income)
+        ));
+
+        var cards = document.getElementById("cards");
+        var eligibleCount = 0;
+
+        products.forEach(function (p) {
+            var passed = p.checks.every(function (c) { return c.ok; });
+            if (passed) eligibleCount++;
+
+            var card = make("div", "result-card " + (passed ? "eligible" : "not-eligible"));
+
+            var head = make("div", "result-head");
+            head.appendChild(make("h3", "", p.name));
+            head.appendChild(make("span", "badge " + (passed ? "badge-yes" : "badge-no"), passed ? "Eligible" : "Not eligible"));
+            card.appendChild(head);
+
+            card.appendChild(make("p", "result-desc", p.desc));
+
+            var list = make("ul", "result-list");
+            p.checks.forEach(function (c) {
+                list.appendChild(make("li", c.ok ? "" : "bad", c.text));
+            });
+            card.appendChild(list);
+
+            if (passed) {
+                var link = make("a", "btn btn-primary", "Contact Us for Loan Approval");
+                link.href = "contact.html?product=" + encodeURIComponent(p.name) +
+                            (name ? "&name=" + encodeURIComponent(name) : "");
+                card.appendChild(link);
+            }
+
+            cards.appendChild(card);
+        });
+
+        // extra things the person should know (they do not change the result)
+        var cautions = [];
+        if (existing === "Existing loan, payments overdue") {
+            cautions.push("You have an existing loan with overdue payments. The bank or partner may ask you to clear it before approving a new loan.");
+        }
+        if (loan > cost) {
+            cautions.push("The loan amount you entered is higher than your total project cost. Please check both amounts.");
+        }
+        if (own !== null && loan + own < cost) {
+            cautions.push("Your loan plus own contribution is less than the total project cost. Check how the remaining amount will be arranged.");
+        }
+        if (!isCovered) {
+            cautions.push("SchemeSync currently covers schemes for SC, ST, OBC and Minority beneficiaries, so General / Unreserved applicants cannot be matched yet.");
+        }
+        if (cautions.length) {
+            var ul = document.getElementById("caution-list");
+            cautions.forEach(function (c) { ul.appendChild(make("li", "", c)); });
+            document.getElementById("cautions").style.display = "block";
+        }
+
+        if (eligibleCount > 0) {
+            document.getElementById("guidance-link").style.display = "inline-block";
+        }
+
+        document.getElementById("results").style.display = "block";
+    })();
+    </script>
+
+</body>
+</html>

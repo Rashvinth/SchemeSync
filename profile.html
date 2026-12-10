@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficiary Profile - SchemeSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Scheme<span>Sync</span></a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="product.html">Financial Products</a>
+                <a href="about.html">About Us</a>
+                <a href="login.html">Login</a>
+                <a href="login.html#register" class="btn btn-primary btn-small">Get Started</a>
+            </nav>
+        </div>
+    </header>
+    <section class="page-header">
+        <div class="container">
+            <h1>Beneficiary Profile</h1>
+            <p>Tell us about yourself in 4 short steps so we can find the right financial support for you.</p>
+        </div>
+    </section>
+    <section class="section-light">
+        <div class="container">
+            <form class="profile-form" action="eligibility.html" method="get">
+                <input type="radio" name="form-step" id="step1" class="step-radio" checked>
+                <input type="radio" name="form-step" id="step2" class="step-radio">
+                <input type="radio" name="form-step" id="step3" class="step-radio">
+                <input type="radio" name="form-step" id="step4" class="step-radio">
+
+                <div class="stepper">
+                    <label for="step1"><span class="num">1</span>Personal</label>
+                    <label for="step2"><span class="num">2</span>Business</label>
+                    <label for="step3"><span class="num">3</span>Financial</label>
+                    <label for="step4"><span class="num">4</span>Confirm</label>
+                </div>
+
+                <div class="form-card">
+
+                    <div class="review-intro">
+                        <div class="info-box">
+                            <strong>Step 4: Confirm your details.</strong>
+                            Please check everything below carefully. You can change any field here,
+                            or click "Edit Details" to go back to Step 1.
+                        </div>
+                    </div>
+
+                    <div class="panel panel-1">
+                        <h2>Step 1: Personal Information</h2>
+                        <p class="panel-desc">Basic details about the beneficiary.</p>
+
+                        <div class="form-group">
+                            <label>What support are you looking for?</label>
+                            <div class="radio-options">
+                                <label><input type="radio" name="support-type" id="need-business" value="business" required> Business assistance</label>
+                                <label><input type="radio" name="support-type" id="need-education" value="education"> Education loan only</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" pattern="[\p{L}\p{M} .']+" title="Use letters only. Numbers and symbols are not allowed." autocomplete="name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dob">Date of Birth</label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Transgender</option>
+                                    <option>Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Social Category</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select category</option>
+                                <option>General / Unreserved (GEN / OC)</option>
+                                <option>Scheduled Caste (SC)</option>
+                                <option>Scheduled Tribes (ST)</option>
+                                <option>Other Backward Classes (OBC)</option>
+                                <option>Minority Communities</option>
+                            </select>
+                            <p class="form-hint">
+                                SchemeSync covers schemes for SC, ST, OBC and Minority beneficiaries. General / Unreserved applicants cannot be matched at present.
+                                Choose Woman or Entrepreneur if it applies to you, as 40% of funds are targeted for women.
+                            </p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <select id="state" name="state" required>
+                                    <option value="">Select state</option>
+                                    <option>Andhra Pradesh</option>
+                                    <option>Arunachal Pradesh</option>
+                                    <option>Assam</option>
+                                    <option>Bihar</option>
+                                    <option>Chhattisgarh</option>
+                                    <option>Goa</option>
+                                    <option>Gujarat</option>
+                                    <option>Haryana</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Jharkhand</option>
+                                    <option>Karnataka</option>
+                                    <option>Kerala</option>
+                                    <option>Madhya Pradesh</option>
+                                    <option>Maharashtra</option>
+                                    <option>Manipur</option>
+                                    <option>Meghalaya</option>
+                                    <option>Mizoram</option>
+                                    <option>Nagaland</option>
+                                    <option>Odisha</option>
+                                    <option>Punjab</option>
+                                    <option>Rajasthan</option>
+                                    <option>Sikkim</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Telangana</option>
+                                    <option>Tripura</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>Uttarakhand</option>
+                                    <option>West Bengal</option>
+                                    <option>Andaman and Nicobar Islands</option>
+                                    <option>Chandigarh</option>
+                                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option>Delhi</option>
+                                    <option>Jammu and Kashmir</option>
+                                    <option>Ladakh</option>
+                                    <option>Lakshadweep</option>
+                                    <option>Puducherry</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="district">District</label>
+                                <input type="text" id="district" name="district" placeholder="Enter your district" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="income">Annual Family Income (&#8377;)</label>
+                            <input type="number" id="income" name="income" placeholder="e.g. 150000" min="0" required>
+                            <p class="form-hint">Total yearly income of all family members.</p>
+                        </div>
+
+                        <div class="step-actions">
+                            <label for="step2" class="btn btn-primary">Next: Business Info &rarr;</label>
+                        </div>
+                    </div>
+                    <div class="panel panel-2">
+                        <h2>Step 2: Business Information</h2>
+                        <p class="panel-desc">Needed only if you are looking for business assistance.</p>
+
+                        <div class="edu-note info-box">
+                            You chose <strong>Education loan only</strong>, so business details are not needed.
+                            Click "Next" to continue.
+                        </div>
+
+                        <div class="business-fields">
+                            <div class="form-group">
+                                <label for="biz-name">Business Name</label>
+                                <input type="text" id="biz-name" name="biz-name" placeholder="Enter business name (or planned name)">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="biz-type">Business Type</label>
+                                    <select id="biz-type" name="biz-type">
+                                        <option value="">Select type</option>
+                                        <option>Sole Proprietorship</option>
+                                        <option>Partnership</option>
+                                        <option>Self-Help Group (SHG)</option>
+                                        <option>Cooperative Society</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="biz-sector">Business Sector</label>
+                                    <select id="biz-sector" name="biz-sector">
+                                        <option value="">Select sector</option>
+                                        <option>Manufacturing</option>
+                                        <option>Agriculture</option>
+                                        <option>Food Processing</option>
+                                        <option>Retail</option>
+                                        <option>Tailoring and Textiles</option>
+                                        <option>Services</option>
+                                        <option>Handicrafts</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="biz-state">Business Location: State</label>
+                                    <select id="biz-state" name="biz-state">
+                                        <option value="">Select state</option>
+                                        <option>Andhra Pradesh</option>
+                                        <option>Arunachal Pradesh</option>
+                                        <option>Assam</option>
+                                        <option>Bihar</option>
+                                        <option>Chhattisgarh</option>
+                                        <option>Goa</option>
+                                        <option>Gujarat</option>
+                                        <option>Haryana</option>
+                                        <option>Himachal Pradesh</option>
+                                        <option>Jharkhand</option>
+                                        <option>Karnataka</option>
+                                        <option>Kerala</option>
+                                        <option>Madhya Pradesh</option>
+                                        <option>Maharashtra</option>
+                                        <option>Manipur</option>
+                                        <option>Meghalaya</option>
+                                        <option>Mizoram</option>
+                                        <option>Nagaland</option>
+                                        <option>Odisha</option>
+                                        <option>Punjab</option>
+                                        <option>Rajasthan</option>
+                                        <option>Sikkim</option>
+                                        <option>Tamil Nadu</option>
+                                        <option>Telangana</option>
+                                        <option>Tripura</option>
+                                        <option>Uttar Pradesh</option>
+                                        <option>Uttarakhand</option>
+                                        <option>West Bengal</option>
+                                        <option>Andaman and Nicobar Islands</option>
+                                        <option>Chandigarh</option>
+                                        <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                                        <option>Delhi</option>
+                                        <option>Jammu and Kashmir</option>
+                                        <option>Ladakh</option>
+                                        <option>Lakshadweep</option>
+                                        <option>Puducherry</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="biz-district">Business Location: District</label>
+                                    <input type="text" id="biz-district" name="biz-district" placeholder="Enter district">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="biz-stage">Business Stage</label>
+                                    <select id="biz-stage" name="biz-stage">
+                                        <option value="">Select stage</option>
+                                        <option>Idea / Planning stage</option>
+                                        <option>New business (less than 1 year)</option>
+                                        <option>Running business</option>
+                                        <option>Expanding business</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="biz-reg">Registration Status</label>
+                                    <select id="biz-reg" name="biz-reg">
+                                        <option value="">Select status</option>
+                                        <option>Registered (Udyam)</option>
+                                        <option>Registered (Other / GST / Shop Act)</option>
+                                        <option>Not registered yet</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="biz-years">Years of Operation</label>
+                                <input type="number" id="biz-years" name="biz-years" placeholder="Enter 0 if not started yet" min="0" max="100">
+                            </div>
+                        </div>
+
+                        <div class="step-actions">
+                            <label for="step1" class="btn btn-secondary">&larr; Back</label>
+                            <label for="step3" class="btn btn-primary">Next: Financial Info &rarr;</label>
+                        </div>
+                    </div>
+                    <div class="panel panel-3">
+                        <h2>Step 3: Financial Information</h2>
+                        <p class="panel-desc">Tell us how much support you need and why.</p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="loan-amount">Required Loan Amount (&#8377;)</label>
+                                <input type="number" id="loan-amount" name="loan-amount" placeholder="e.g. 200000" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="project-cost">Estimated Total Project Cost (&#8377;)</label>
+                                <input type="number" id="project-cost" name="project-cost" placeholder="e.g. 250000" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="own-contribution">Own Contribution (&#8377;)</label>
+                            <input type="number" id="own-contribution" name="own-contribution" placeholder="e.g. 50000" min="0" required>
+                            <p class="form-hint">The amount you will pay from your own savings.</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="loan-purpose">Purpose of Loan</label>
+                                <select id="loan-purpose" name="loan-purpose" required>
+                                    <option value="">Select purpose</option>
+                                    <option>Start a new business</option>
+                                    <option>Expand an existing business</option>
+                                    <option>Buy machinery or equipment</option>
+                                    <option>Working capital</option>
+                                    <option>Higher education</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="existing-loan">Existing Loan Status</label>
+                                <select id="existing-loan" name="existing-loan" required>
+                                    <option value="">Select status</option>
+                                    <option>No existing loan</option>
+                                    <option>Existing loan, repaying regularly</option>
+                                    <option>Existing loan, payments overdue</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="step-actions">
+                            <label for="step2" class="btn btn-secondary">&larr; Back</label>
+                            <label for="step4" class="btn btn-primary">Next: Review &rarr;</label>
+                        </div>
+                    </div>
+
+                    <div class="review-actions">
+                        <label for="step1" class="btn btn-secondary">Edit Details</label>
+                        <button type="submit" class="btn btn-primary btn-full" style="width:auto;">Confirm and Continue &rarr;</button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SchemeSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Scheme<span>Sync</span></a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="product.html">Financial Products</a>
+                <a href="about.html">About Us</a>
+                <a href="login.html">Login</a>
+                <a href="login.html#register" class="btn btn-primary btn-small">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Share your details and we will help you with the next step towards loan approval.</p>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container auth-wrapper">
+
+            <!-- ===== THANK YOU (contact.html#thanks) ===== -->
+            <div class="auth-box" id="thanks">
+                <h2>Thank you!</h2>
+                <p>We have received your request. We will contact you soon about your loan application.</p>
+                <p class="auth-switch"><a href="guidance.html">View Application Guidance</a></p>
+            </div>
+
+            <!-- ===== CONTACT FORM (shown by default) ===== -->
+            <div class="auth-box" id="contact-box">
+                <h2>Request a Call Back</h2>
+                <p>We will get in touch about your loan.</p>
+
+                <form action="contact.html#thanks" method="get">
+                    <div class="form-group">
+                        <label for="c-name">Full Name</label>
+                        <input type="text" id="c-name" name="c-name" placeholder="Your name" pattern="[\p{L}\p{M} .']+" title="Use letters only. Numbers and symbols are not allowed." autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-phone">Mobile Number</label>
+                        <input type="tel" id="c-phone" name="c-phone" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit mobile number." autocomplete="tel" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-email">Email (optional)</label>
+                        <input type="email" id="c-email" name="c-email" placeholder="you@example.com" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-product">Loan Product</label>
+                        <select id="c-product" name="c-product" required>
+                            <option value="">Select product</option>
+                            <option>Micro Finance</option>
+                            <option>Term Loan</option>
+                            <option>Educational Loan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c-message">Message (optional)</label>
+                        <textarea id="c-message" name="c-message" rows="3" placeholder="Anything you want us to know"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Send Request</button>
+                </form>
+
+                <p class="auth-switch"><a href="index.html">Back to Home</a></p>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+    // Fill in the name and product when coming from the eligibility result
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var product = params.get("product");
+        var name = params.get("name");
+        var select = document.getElementById("c-product");
+        if (product) {
+            for (var i = 0; i < select.options.length; i++) {
+                if (select.options[i].text === product) { select.selectedIndex = i; }
+            }
+        }
+        if (name && /^[\p{L}\p{M} .']+$/u.test(name)) {
+            document.getElementById("c-name").value = name;
+        }
+    })();
+    </script>
+
+</body>
+</html>

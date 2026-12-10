@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SchemeSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION BAR ========== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Scheme<span>Sync</span></a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#how-it-works">How It Works</a>
+                <a href="product.html">Financial Products</a>
+                <a href="about.html">About Us</a>
+                <a href="login.html" class="active">Login</a>
+                <a href="login.html#register" class="btn btn-primary btn-small">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== LOGIN / REGISTER SECTION ========== -->
+    <section class="auth-section">
+        <div class="container auth-wrapper">
+            <!-- Right side: only one form is shown at a time -->
+            <div class="auth-forms">
+
+                <!-- ===== FORGOT PASSWORD (login.html#forgot) ===== -->
+                <div class="auth-box" id="forgot">
+                    <h2>Forgot Password</h2>
+                    <p>We will send you a reset link.</p>
+
+                    <form action="login.html" method="get">
+                        <div class="form-group">
+                            <label for="forgot-id">Email</label>
+                            <input type="email" id="forgot-id" name="forgot-id" placeholder="you@example.com" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Send Link</button>
+                    </form>
+
+                    <p class="auth-switch"><a href="#login">Back to Login</a></p>
+                </div>
+
+                <!-- ===== REGISTER (login.html#register) ===== -->
+                <div class="auth-box" id="register">
+                    <h2>Create Account</h2>
+                    <p>It only takes a minute.</p>
+
+                    <form action="profile.html" method="get">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    </form>
+
+                    <p class="auth-switch">Have an account? <a href="#login">Login</a></p>
+                </div>
+
+                <!-- ===== LOGIN (shown by default) ===== -->
+                <div class="auth-box" id="login">
+                    <h2>Login</h2>
+                    <p>Welcome back!</p>
+
+                    <form action="profile.html" method="get">
+                        <div class="form-group">
+                            <label for="login-id">Email</label>
+                            <input type="email" id="login-id" name="login-id" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="login-password" placeholder="Your password" required>
+                        </div>
+
+                        <a href="#forgot" class="forgot-link">Forgot password?</a>
+
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+
+                    <p class="auth-switch">New here? <a href="#register">Create an account</a></p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

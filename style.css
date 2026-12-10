@@ -1,0 +1,962 @@
+/* =====================================================
+   SchemeSync - style.css
+   Sections: 1 Basics | 2 Buttons | 3 Navbar | 4 Home
+             5 Page header & About | 6 Login | 7 Profile form
+             8 Product page | 9 Guidance page | 10 Mobile | 11 Print
+             12 Eligibility result & Contact
+   ===================================================== */
+
+
+/* ===== 1. BASICS ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+
+/* ===== 2. BUTTONS ===== */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid #1e40af;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.btn-primary {
+    background-color: #1e40af;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #1e3a8a;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #1e40af;
+}
+
+.btn-secondary:hover {
+    background-color: #1e40af;
+    color: #ffffff;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.btn-full {
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* ===== 3. NAVBAR ===== */
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.logo span {
+    color: #059669;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #1e40af;
+}
+
+.nav-links .btn {
+    color: #ffffff;
+}
+
+
+/* ===== 4. HOME PAGE ===== */
+
+.hero {
+    background-color: #dbeafe;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #4b5563;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* three boxes in a row */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #6b7280;
+    margin-bottom: 15px;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background-color: #dbeafe;
+    color: #1e40af;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 50px;
+    margin-bottom: 15px;
+}
+
+.card-link {
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* "How it works" steps */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: #1e40af;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 55px;
+    margin: 0 auto 15px;
+}
+
+.step h3 {
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: #6b7280;
+}
+
+
+/* ===== 5. PAGE HEADER & ABOUT PAGE ===== */
+
+.page-header {
+    background-color: #dbeafe;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #4b5563;
+    font-size: 17px;
+}
+
+/* title on the left, text on the right */
+.content-block {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+}
+
+.content-block h2 {
+    font-size: 28px;
+}
+
+.content-block h2 span {
+    display: block;
+    font-size: 14px;
+    color: #059669;
+}
+
+.content-block p {
+    color: #4b5563;
+}
+
+/* tick mark list */
+.check-list li {
+    margin-bottom: 10px;
+    color: #4b5563;
+}
+
+.check-list li::before {
+    content: "\2713  ";
+    color: #059669;
+    font-weight: bold;
+}
+
+/* cross mark list (About page) */
+.cross-list li::before {
+    content: "\2715  ";
+    color: #dc2626;
+}
+
+/* yellow note box */
+.notice {
+    background-color: #fffbeb;
+    border-left: 5px solid #f59e0b;
+    padding: 20px 25px;
+}
+
+.notice h3 {
+    color: #92400e;
+    margin-bottom: 8px;
+}
+
+.notice p,
+.notice li {
+    color: #78350f;
+}
+
+.notice li {
+    margin-bottom: 6px;
+    margin-left: 18px;
+    list-style: disc;
+}
+
+/* blue note box */
+.info-box {
+    background-color: #eff6ff;
+    border-left: 4px solid #1e40af;
+    padding: 15px 18px;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+
+/* ===== FORM FIELDS (Login + Profile) ===== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1e40af;
+}
+
+/* red border when something typed is wrong (example: numbers in the name) */
+.form-group input[type="text"]:not(:placeholder-shown):invalid,
+.form-group input[type="number"]:not(:placeholder-shown):invalid {
+    border-color: #dc2626;
+}
+
+.form-hint {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+
+/* ===== 6. LOGIN PAGE ===== */
+
+.auth-wrapper {
+    max-width: 480px;
+}
+
+.auth-box {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 35px;
+}
+
+.auth-box h2 {
+    margin-bottom: 6px;
+}
+
+.auth-box > p {
+    color: #6b7280;
+    margin-bottom: 22px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.auth-switch a,
+.forgot-link {
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* Login is shown by default.
+   Register and Forgot Password are hidden until their link is clicked.
+   login.html#register -> :target shows that box and hides the Login box. */
+#register,
+#forgot {
+    display: none;
+}
+
+#register:target,
+#forgot:target {
+    display: block;
+}
+
+#register:target ~ #login,
+#forgot:target ~ #login {
+    display: none;
+}
+
+
+/* ===== 7. PROFILE FORM (4 steps) ===== */
+
+/* the hidden radio buttons remember which step we are on */
+.step-radio {
+    display: none;
+}
+
+/* the 4 circles at the top (they only show progress) */
+.stepper {
+    display: flex;
+    max-width: 780px;
+    margin: 0 auto 30px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.stepper label {
+    flex: 1;
+    font-weight: bold;
+    color: #6b7280;
+}
+
+.stepper .num {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    background-color: #ffffff;
+    line-height: 36px;
+    margin: 0 auto 6px;
+}
+
+/* colour the circle of the current step */
+.profile-form:has(#step1:checked) label[for="step1"] .num,
+.profile-form:has(#step2:checked) label[for="step2"] .num,
+.profile-form:has(#step3:checked) label[for="step3"] .num,
+.profile-form:has(#step4:checked) label[for="step4"] .num {
+    background-color: #1e40af;
+    border-color: #1e40af;
+    color: #ffffff;
+}
+
+.form-card {
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 35px;
+}
+
+.panel h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.panel-desc {
+    color: #6b7280;
+    margin-bottom: 22px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.radio-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.radio-options input {
+    width: auto;
+}
+
+.step-actions,
+.review-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.step-actions label,
+.review-actions label {
+    cursor: pointer;
+}
+
+.step-actions .btn-primary {
+    margin-left: auto;
+}
+
+/* Only the panel of the current step is shown */
+.panel,
+.review-intro,
+.review-actions,
+.edu-note {
+    display: none;
+}
+
+.profile-form:has(#step1:checked) .panel-1,
+.profile-form:has(#step2:checked) .panel-2,
+.profile-form:has(#step3:checked) .panel-3 {
+    display: block;
+}
+
+/* Step 4 shows every panel together for the final check */
+.profile-form:has(#step4:checked) .panel,
+.profile-form:has(#step4:checked) .review-intro {
+    display: block;
+}
+
+.profile-form:has(#step4:checked) .review-actions {
+    display: flex;
+}
+
+.profile-form:has(#step4:checked) .step-actions {
+    display: none;
+}
+
+.profile-form:has(#step4:checked) .panel {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 10px;
+    margin-bottom: 24px;
+}
+
+/* "Education loan only" hides the business questions */
+.profile-form:has(#need-education:checked) .business-fields {
+    display: none;
+}
+
+.profile-form:has(#need-education:checked) .edu-note {
+    display: block;
+}
+
+/* The "Next" button is greyed out and cannot be clicked
+   until the fields of that step are filled correctly. */
+
+/* Step 1: all required fields (:invalid = empty or wrong) */
+.profile-form:has(.panel-1 :invalid) .panel-1 label[for="step2"],
+
+/* Step 3: all required fields */
+.profile-form:has(.panel-3 :invalid) .panel-3 label[for="step4"],
+
+/* Step 2: business fields must be filled (only when business is chosen) */
+.profile-form:not(:has(#need-education:checked)):has(#biz-name:placeholder-shown) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-district:placeholder-shown) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-years:placeholder-shown) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-type option[value=""]:checked) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-sector option[value=""]:checked) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-state option[value=""]:checked) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-stage option[value=""]:checked) .panel-2 label[for="step3"],
+.profile-form:not(:has(#need-education:checked)):has(#biz-reg option[value=""]:checked) .panel-2 label[for="step3"] {
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+
+/* ===== 8. PRODUCT PAGE ===== */
+
+/* Only one product is shown at a time.
+   Term Loan and Educational Loan are hidden until their link is clicked.
+   product.html#term -> :target shows that box and hides the Micro Finance box. */
+#term,
+#edu {
+    display: none;
+}
+
+#term:target,
+#edu:target {
+    display: block;
+}
+
+#term:target ~ #micro,
+#edu:target ~ #micro {
+    display: none;
+}
+
+/* the 3 buttons at the top (also used on the Guidance page) */
+.product-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.product-tabs a {
+    padding: 10px 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    background-color: #ffffff;
+}
+
+.product-tabs a:hover {
+    background-color: #dbeafe;
+}
+
+.product-tabs a.current {
+    background-color: #1e40af;
+    color: #ffffff;
+}
+
+.product-intro {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.product-intro h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.product-intro p {
+    color: #4b5563;
+}
+
+/* 4 small boxes: loan amount, interest, etc. */
+.key-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.fact {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.fact span {
+    display: block;
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 5px;
+}
+
+.fact strong {
+    font-size: 20px;
+}
+
+/* Eligibility and Required Documents side by side */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.detail-box {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.detail-box h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #1e40af;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ===== 9. GUIDANCE PAGE ===== */
+
+/* same idea as the product page: one checklist at a time */
+#g-term,
+#g-edu {
+    display: none;
+}
+
+#g-term:target,
+#g-edu:target {
+    display: block;
+}
+
+#g-term:target ~ #g-micro,
+#g-edu:target ~ #g-micro {
+    display: none;
+}
+
+.checklist-card,
+.steps-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.checklist-card h3 {
+    margin-bottom: 4px;
+}
+
+.checklist-card > p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.doc-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #eeeeee;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.doc-item input {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+}
+
+.doc-item strong {
+    display: block;
+}
+
+.doc-item small {
+    color: #6b7280;
+}
+
+.confirm-tag {
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: 6px;
+}
+
+.steps-card h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* normal 1, 2, 3 numbered list */
+.num-list {
+    margin-left: 20px;
+}
+
+.num-list li {
+    margin-bottom: 12px;
+    color: #4b5563;
+}
+
+.num-list li strong {
+    display: block;
+    color: #111827;
+}
+
+.print-hint {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 10px;
+}
+
+
+/* ===== 12. ELIGIBILITY RESULT & CONTACT PAGE ===== */
+
+.result-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-card.eligible {
+    border-top: 4px solid #059669;
+}
+
+.result-card.not-eligible {
+    border-top: 4px solid #dc2626;
+}
+
+.result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 20px;
+    padding: 4px 12px;
+}
+
+.badge-yes {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-no {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.result-desc {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.result-list li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.result-list li::before {
+    content: "\2713  ";
+    color: #059669;
+    font-weight: bold;
+}
+
+.result-list li.bad::before {
+    content: "\2715  ";
+    color: #dc2626;
+}
+
+.result-card .btn {
+    margin-top: auto;
+    text-align: center;
+}
+
+.result-card .result-list {
+    margin-bottom: 18px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Contact page: the thank-you box is shown after sending (contact.html#thanks) */
+#thanks {
+    display: none;
+}
+
+#thanks:target {
+    display: block;
+}
+
+#thanks:target ~ #contact-box {
+    display: none;
+}
+
+
+/* ===== 10. MOBILE (screens smaller than 768px) ===== */
+
+@media (max-width: 768px) {
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .card-grid,
+    .steps,
+    .content-block,
+    .form-row,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .key-facts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stepper label {
+        font-size: 12px;
+    }
+}
+
+
+/* ===== 11. PRINT (Ctrl + P on the Guidance page) ===== */
+
+@media print {
+    .navbar,
+    .page-header,
+    .product-tabs,
+    .product-actions,
+    .print-hint {
+        display: none;
+    }
+}
